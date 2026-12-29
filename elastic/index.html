@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PXL Elastic — Stem player for macOS · Pixel Records</title>
+<meta name="description" content="Drop a stem into your DAW and stretch it to the beat. PXL Elastic detects transients and follows your session. Download the Apple Silicon AU and VST3 preview.">
+<meta name="theme-color" content="#0b1014">
+<meta property="og:title" content="PXL Elastic · Pixel Records">
+<meta property="og:description" content="A tempo-synced stem player for Apple Silicon. Stretch, Tape and Grain in AU and VST3.">
+<meta property="og:image" content="https://tomislavrupic.github.io/PXL-Analog-Core/elastic/elastic.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--mint:#75f6d5;--hot:#ff9754;--line:#303a41;--muted:#a9b5bc;background:#0b1014;color:#f4f6f2;font:17px/1.5 Helvetica,Arial,sans-serif}
+body,figure,h1,h2,p{margin:0}body{overflow-x:hidden}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--mint)}:focus-visible{outline:2px solid var(--hot);outline-offset:6px}
+.wrap{width:min(90%,1440px);margin:auto}header,nav,footer,.row,.logo,.controls,.download{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{height:83px;border-bottom:1px solid var(--line)}.logo{gap:12px;letter-spacing:-.7px;font-size:21px;font-weight:700}.logo svg{width:37px}
+nav{gap:34px;font-size:14px}nav a{text-decoration:none}nav a:last-child{color:var(--mint)}
+.mono,small,summary,output{font:500 12px/1.55 ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.085em}
+.hero{position:relative;isolation:isolate;min-height:clamp(580px,47vw,740px);display:flex;align-items:center}
+.copy{position:relative;z-index:1;width:47%;padding:65px 0}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--mint)}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hot);box-shadow:0 0 14px #ff985566}
+h1{font-size:clamp(80px,8.35vw,135px);font-weight:700;letter-spacing:-.085em;line-height:1;margin:24px 0 28px -.055em;white-space:nowrap}h1 i{font-weight:500;letter-spacing:-.085em;color:var(--mint)}
+.copy p{font-size:clamp(18px,1.52vw,24px);letter-spacing:-.025em;max-width:22em;color:#c3ced4;line-height:1.42}
+.download{display:inline-flex;gap:32px;background:var(--mint);color:#071914;border-radius:7px;padding:17px 23px;font-size:17px;letter-spacing:-.02em;font-weight:700;text-decoration:none;margin:34px 0 15px;transition:background .2s,transform .2s}.download:hover{background:#aaffeb;transform:translateY(-2px);color:#061914}
+small{display:block;color:#cad6da;letter-spacing:.03em}.note{font-size:13px;color:var(--muted);margin-top:7px}.art{position:absolute;inset:0 -5.55% 0 39%;z-index:0;display:grid;align-items:center;overflow:hidden}.art canvas{height:100%;width:100%;position:absolute;mask-image:linear-gradient(to right,transparent,#000 22%)}.controls{position:absolute;bottom:10%;right:9%;gap:16px;color:var(--muted)}input{accent-color:var(--mint);width:clamp(105px,11vw,180px);cursor:ew-resize;height:4px}output{color:var(--mint);min-width:69px}.controls button{background:none;color:var(--mint);border:1px solid #536566;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.features{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;padding:36px 0 44px}.features span{font-size:23px;font-weight:600;letter-spacing:-.04em}.features b{color:var(--hot);margin-right:15px}.features p,.bodycopy{margin-top:10px;font-size:16px;color:var(--muted);max-width:33em}
+section.row{padding:9% 0;gap:7%}.shot{width:59%;box-shadow:0 30px 70px #0007;border-radius:11px;border:1px solid #43505a;display:block;height:auto}.guide{flex:1}
+h2{font-size:clamp(35px,4.2vw,70px);line-height:1.04;letter-spacing:-.062em;margin:19px 0 22px}
+details{margin-top:28px;padding-top:17px;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--mint)}details p{font-size:15px;color:#c3ced4;margin-top:12px}code{display:block;overflow-wrap:anywhere;font-size:13px;color:#fff;user-select:all;margin-block:5px}
+footer{padding:26px 0 36px;border-top:1px solid var(--line);color:var(--muted);gap:20px;flex-wrap:wrap}
+@media(max-width:850px){header{height:68px}.logo{font-size:17px;gap:8px}.logo svg{width:29px}nav{gap:16px;font-size:13px}nav a:last-child{display:none}.hero{display:flex;flex-direction:column;align-items:stretch;min-height:0}.copy{width:100%;padding:47px 0 0}.copy p{max-width:27em}.art{position:relative;inset:auto;margin:0 -5.55%;height:clamp(310px,67vw,425px)}.art canvas{mask-image:none}.controls{bottom:5%;right:6%}h1{font-size:clamp(59px,16vw,110px);margin:18px 0}.download{margin:24px 0 12px;padding:15px 20px}.features{gap:23px;grid-template-columns:1fr;padding:30px 0}.features p{margin:4px 0}.features span{font-size:21px}section.row{display:flex;flex-direction:column;align-items:stretch;gap:35px;padding:46px 0}.shot{width:100%}footer{gap:11px}.mono,small,summary,output{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.download{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><svg viewBox="0 0 38 32" aria-hidden="true"><path stroke="#75f6d5" stroke-width="4" d="M7 6v20M19 0v32M31 6v20"/><path stroke="#ff9754" stroke-width="4" d="M2 12v8M13 10v12M25 10v12M36 12v8"/></svg>Pixel Records</div><nav><a href="#modes">Modes</a><a href="#install" id="help">Install</a><a href="PXL-Elastic-0.1.0-Mac.zip" download>Download ↓</a></nav></header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="eyebrow mono">Stem player &nbsp; / &nbsp; AU + VST3</div>
+<h1>PXL <i>Elastic</i></h1>
+<p>Drop in a stem. Elastic finds the beat and follows your DAW’s tempo, keeping the pitch intact as you speed up or slow down.</p>
+<a class="download" href="PXL-Elastic-0.1.0-Mac.zip" download>Download for Mac <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a>
+<small>v0.1.0 · Apple Silicon · macOS 12+ · 6.8 MB</small>
+<div class="note">Locally signed preview. Apple hasn’t notarized this build.</div>
+</div>
+<figure class="art"><canvas aria-hidden="true"></canvas>
+<figcaption class="controls"><label class="mono" for="bpm">Visual tempo</label><input id="bpm" type="range" min="60" max="180" value="120"><output for="bpm">120 BPM</output><button aria-label="Pause animation" type="button">Ⅱ</button></figcaption></figure>
+</section>
+<section class="features" id="modes">
+<div><span><b class="mono">01</b>Stretch</span><p>Fit a vocal to the session, then transpose it independently by up to two octaves either way.</p></div>
+<div><span><b class="mono">02</b>Tape</span><p>Let speed pull the pitch with it. Slow a break down for heavier drums or push it up for a tighter groove.</p></div>
+<div><span><b class="mono">03</b>Grain</span><p>Play the stem through overlapping 80 ms grains. Try a sustained chord at half speed to hear the texture change.</p></div>
+</section>
+<section class="row" id="install">
+<img class="shot" src="elastic.png" width="848" height="488" alt="PXL Elastic showing 16 detected attacks on a four-bar waveform at 120 BPM.">
+<div class="guide"><div class="eyebrow mono">Inside the plug-in</div><h2>Choose where<br>beat one lands.</h2>
+<p class="bodycopy">Orange ticks mark the detected attacks. Click one to set a new start, or use Warp to follow the timing of the performance. For a pad with no clear pulse, enter the bar count yourself.</p>
+<details id="setup"><summary>Installation &amp; first play</summary>
+<p>Unzip the download. In Finder, use Go to Folder and copy the format your DAW uses into its folder.</p>
+<p>VST3 · PXL Elastic.vst3</p><code>~/Library/Audio/Plug-Ins/VST3/</code>
+<p>AU · PXL Elastic.component</p><code>~/Library/Audio/Plug-Ins/Components/</code>
+<p>Rescan plug-ins in your DAW. Load PXL Elastic as an instrument on a MIDI track, drop in an audio file and press Play with Host sync enabled. Keep the original file with your project. Elastic recalls it by path.</p>
+<p>macOS may block this preview. Tested in AU and VST3 test hosts. Testing in Live and Logic is still pending.</p>
+</details>
+<details><summary>Verify the download</summary><p>SHA-256 · PXL-Elastic-0.1.0-Mac.zip</p><code>c2cfd97b01b8174c3c7daa5eca1fdfe0a83b90ac8345d93a636f969d9a4ffe5f</code></details>
+</div></section>
+</main><footer class="mono"><span>© Pixel Records 2026</span><a href="https://github.com/Signalsmith-Audio/signalsmith-stretch">Powered by Signalsmith Stretch ↗</a></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),slider=$('#bpm'),toggle=$('button')
+$('#help').onclick=()=>$('#setup').open=true
+let run=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true,beat=0,last=0,raf
+function size(){let scale=Math.min(2,devicePixelRatio);c.width=c.clientWidth*scale;c.height=c.clientHeight*scale;draw()}
+function draw(){
+ const w=c.width,h=c.height,pi=Math.PI,bpm=+slider.value,f=bpm/120
+ g.setTransform(w/1000,0,0,h/720,0,0);g.clearRect(0,0,1000,720)
+ let glow=g.createRadialGradient(590,340,0,590,340,480);glow.addColorStop(0,'#144e4859');glow.addColorStop(1,'#0b101400');g.fillStyle=glow;g.fillRect(0,0,1000,720)
+ for(let i=0;i<15;i++){let x=565+(i-7)*89/f;g.fillStyle='#77999a39';g.fillRect(x,88,.8,495);for(let y of [88,583])g.fillRect(x-3,y,7,1.4)}
+ const t=beat*.42
+ function point(x,k){
+  const u=(x-550)*.007*f,twist=1.5*u+t*.55+2.55*k
+  let env=Math.exp(-((x-605)**2)/114000),s=Math.sin(u*1.72-t*.5)
+  return [x+30*env*Math.sin(twist),334+env*(s*108+140*k*Math.cos(twist)+32*Math.sin(u*3.4+t+k*4))+k*32]
+ }
+ g.globalCompositeOperation='lighter'
+ for(let i=0;i<=86;i++){
+  const k=i/43-1;g.beginPath();for(let x=-42;x<1050;x+=4)g.lineTo(...point(x,k))
+  g.lineWidth=i%10===0?1.6:.85;g.strokeStyle=i>80?'#fa894c9c':i%10===0?'#64fddd99':'#50dcca58';g.stroke()
+ }
+ for(let x=0;x<1020;x+=12){g.beginPath();for(let i=-16;i<=16;i++)g.lineTo(...point(x,i/16));g.lineWidth=.65;g.strokeStyle='#a5fff737';g.stroke()}
+ g.globalCompositeOperation='source-over'
+ for(let i=-2;i<3;i++){let x=565+i*178/f;let y=point(x,0)[1];g.fillStyle='#ff9d62';g.fillRect(x,88,1.1,495);g.fillRect(x-4,86,9,10);g.beginPath();g.arc(x,y,5,0,2*pi);g.fill();g.strokeStyle='#ff9d6255';g.beginPath();g.arc(x,y,9+4*Math.sin(beat*2*pi),0,2*pi);g.stroke()}
+}
+function frame(now){if(!run||!visible)return;if(now-last>32){beat+=Math.min(60,now-last)*slider.value/60000;draw();last=now}raf=requestAnimationFrame(frame)}
+function update(){cancelAnimationFrame(raf);toggle.textContent=run?'Ⅱ':'▶';toggle.setAttribute('aria-label',(run?'Pause':'Play')+' animation');if(run&&visible)raf=requestAnimationFrame(frame)}
+toggle.onclick=()=>{run=!run;update()};slider.oninput=()=>{$('output').textContent=slider.value+' BPM';draw()}
+new ResizeObserver(size).observe(c);new IntersectionObserver(es=>{visible=es[0].isIntersecting;update()}).observe(c);size();update()
+</script>
+</body></html>
